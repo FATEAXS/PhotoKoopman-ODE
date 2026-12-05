@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoKoopman-ODE — Visual Results</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #1f2937;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 52px 24px 80px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: #111827;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 15px;
+      color: #6b7280;
+    }
+    .pub-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .pub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #1f2937;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid #1f2937;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .pub-btn:hover { background: #374151; border-color: #374151; }
+    .pub-btn.btn-muted {
+      background: #f3f4f6;
+      color: #374151;
+      border-color: #d1d5db;
+    }
+    .pub-btn.btn-muted:hover { background: #e5e7eb; }
+    .coming-note {
+      display: none;
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      color: #6b7280;
+    }
+    .coming-note.show { display: block; }
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #111827;
+      margin: 44px 0 18px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .hint {
+      margin: -10px 0 24px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .scene-block { margin-bottom: 38px; }
+    .scene-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    .scene-title code {
+      font-family: Consolas, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: #111827;
+    }
+    .bench { font-size: 13.5px; color: #6b7280; }
+    .speed-ctrl {
+      font-size: 12.5px;
+      color: #6b7280;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .speed-ctrl button {
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      color: #4b5563;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .speed-ctrl button.active {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+    .rollout-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #ffffff;
+      border: 1px solid #f1f5f9;
+      border-radius: 4px;
+    }
+
+    .slider-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      color: #374151;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-family: Consolas, Menlo, monospace;
+      cursor: pointer;
+    }
+    .tab-btn:hover { border-color: #9ca3af; }
+    .tab-btn.active {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+    .ba-stage {
+      position: relative;
+      margin: 0 auto;
+      max-width: 460px;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+      background: #000;
+    }
+    .ba-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+    .ba-overlay {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 50% 0 0);
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(0,0,0,0.45);
+      pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      color: #111827;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      pointer-events: none;
+    }
+    .ba-label {
+      position: absolute;
+      top: 12px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: rgba(17,24,39,0.72);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .ba-label.left { left: 12px; }
+    .ba-label.right { right: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>PhotoKoopman-ODE: Photometric Spectral Koopman and Local ODE<br/>for Strict Causal 3D Dynamic Future Prediction</h1>
+      <p class="subtitle">Project Page &mdash; Strict Causal Rollout (<em>t</em> &lt; 0.80 &rarr; <em>t</em> &ge; 0.80, Zero Future RGB Feedback)</p>
+      <div class="pub-links">
+        <a class="pub-btn" href="https://github.com/FATEAXS/PhotoKoopman-ODE" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <button type="button" class="pub-btn btn-muted" onclick="toggleComingSoon()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Code (Coming Soon)
+        </button>
+      </div>
+      <p class="coming-note" id="coming-note">Source code and pretrained evaluation scripts will be released upon acceptance.</p>
+    </header>
+
+    <h2>Interactive Comparison (ODE-GS vs. Ours)</h2>
+    <p class="hint">Drag the handle left or right to compare fine details on unseen future frames.</p>
+    <div class="slider-tabs">
+      <button type="button" class="tab-btn active" onclick="selectSlider('clips/trex_ode.png', 'clips/trex_ours.png', 1.0000, this)">trex</button><button type="button" class="tab-btn" onclick="selectSlider('clips/bouncingballs_ode.png', 'clips/bouncingballs_ours.png', 1.0000, this)">bouncingballs</button><button type="button" class="tab-btn" onclick="selectSlider('clips/chickchicken_ode.png', 'clips/chickchicken_ours.png', 0.5583, this)">chickchicken</button><button type="button" class="tab-btn" onclick="selectSlider('clips/cut-lemon1_ode.png', 'clips/cut-lemon1_ours.png', 1.7910, this)">cut-lemon1</button>
+    </div>
+    <div class="ba-stage" id="ba-stage">
+      <img id="img-ours" src="clips/trex_ours.png" alt="Ours" />
+      <div class="ba-overlay" id="ba-overlay">
+        <img id="img-ode" src="clips/trex_ode.png" alt="ODE-GS" />
+      </div>
+      <div class="ba-divider" id="ba-divider"></div>
+      <div class="ba-handle" id="ba-handle">&harr;</div>
+      <div class="ba-label left">ODE-GS</div>
+      <div class="ba-label right">Ours</div>
+    </div>
+
+    <h2>Multi-View Future Rollout Videos</h2>
+    <p class="hint">Drag the timeline scrubber to any timestamp, pause, or switch playback speed.</p>
+    
+    <div class="scene-block" id="scene-trex">
+      <div class="scene-title">
+        <span><code>trex</code> &nbsp;<span class="bench">D-NeRF (Synthetic)</span></span>
+        <span class="speed-ctrl">
+          Speed:
+          <button type="button" onclick="setSpeed('vid-trex', 0.5, this)">0.5&times;</button>
+          <button type="button" class="active" onclick="setSpeed('vid-trex', 1.0, this)">1&times;</button>
+          <button type="button" onclick="setSpeed('vid-trex', 1.5, this)">1.5&times;</button>
+        </span>
+      </div>
+      <video id="vid-trex" class="rollout-video" controls autoplay loop muted playsinline preload="auto">
+        <source src="clips/trex.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="scene-block" id="scene-bouncingballs">
+      <div class="scene-title">
+        <span><code>bouncingballs</code> &nbsp;<span class="bench">D-NeRF (Synthetic)</span></span>
+        <span class="speed-ctrl">
+          Speed:
+          <button type="button" onclick="setSpeed('vid-bouncingballs', 0.5, this)">0.5&times;</button>
+          <button type="button" class="active" onclick="setSpeed('vid-bouncingballs', 1.0, this)">1&times;</button>
+          <button type="button" onclick="setSpeed('vid-bouncingballs', 1.5, this)">1.5&times;</button>
+        </span>
+      </div>
+      <video id="vid-bouncingballs" class="rollout-video" controls autoplay loop muted playsinline preload="auto">
+        <source src="clips/bouncingballs.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="scene-block" id="scene-chickchicken">
+      <div class="scene-title">
+        <span><code>chickchicken</code> &nbsp;<span class="bench">HyperNeRF-Interp (Real-World)</span></span>
+        <span class="speed-ctrl">
+          Speed:
+          <button type="button" onclick="setSpeed('vid-chickchicken', 0.5, this)">0.5&times;</button>
+          <button type="button" class="active" onclick="setSpeed('vid-chickchicken', 1.0, this)">1&times;</button>
+          <button type="button" onclick="setSpeed('vid-chickchicken', 1.5, this)">1.5&times;</button>
+        </span>
+      </div>
+      <video id="vid-chickchicken" class="rollout-video" controls autoplay loop muted playsinline preload="auto">
+        <source src="clips/chickchicken.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="scene-block" id="scene-cut-lemon1">
+      <div class="scene-title">
+        <span><code>cut-lemon1</code> &nbsp;<span class="bench">HyperNeRF-Interp (Real-World)</span></span>
+        <span class="speed-ctrl">
+          Speed:
+          <button type="button" onclick="setSpeed('vid-cut-lemon1', 0.5, this)">0.5&times;</button>
+          <button type="button" class="active" onclick="setSpeed('vid-cut-lemon1', 1.0, this)">1&times;</button>
+          <button type="button" onclick="setSpeed('vid-cut-lemon1', 1.5, this)">1.5&times;</button>
+        </span>
+      </div>
+      <video id="vid-cut-lemon1" class="rollout-video" controls autoplay loop muted playsinline preload="auto">
+        <source src="clips/cut-lemon1.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleComingSoon() {
+      const el = document.getElementById('coming-note');
+      if (el) el.classList.toggle('show');
+    }
+
+    function setSpeed(vidId, rate, btn) {
+      const v = document.getElementById(vidId);
+      if (v) v.playbackRate = rate;
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    const stage = document.getElementById('ba-stage');
+    const overlay = document.getElementById('ba-overlay');
+    const divider = document.getElementById('ba-divider');
+    const handle = document.getElementById('ba-handle');
+    let dragging = false;
+
+    function setPos(pct) {
+      pct = Math.max(0, Math.min(100, pct));
+      overlay.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      divider.style.left = pct + '%';
+      handle.style.left = pct + '%';
+    }
+
+    function updateFromClientX(clientX) {
+      const r = stage.getBoundingClientRect();
+      setPos(((clientX - r.left) / r.width) * 100);
+    }
+
+    stage.addEventListener('pointerdown', e => {
+      dragging = true;
+      stage.setPointerCapture(e.pointerId);
+      updateFromClientX(e.clientX);
+    });
+    stage.addEventListener('pointermove', e => {
+      if (dragging) updateFromClientX(e.clientX);
+    });
+    stage.addEventListener('pointerup', () => { dragging = false; });
+
+    function selectSlider(odeSrc, oursSrc, aspect, btn) {
+      document.getElementById('img-ode').src = odeSrc;
+      document.getElementById('img-ours').src = oursSrc;
+      stage.style.maxWidth = aspect < 0.8 ? '300px' : (aspect > 1.3 ? '640px' : '460px');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      setPos(50);
+    }
+    stage.style.maxWidth = (1.0000 < 0.8) ? '300px' : '460px';
+  </script>
+</body>
+</html>
