@@ -2,7 +2,9 @@
 
 **PhotoKoopman-ODE: Photometrically Calibrated Dual-Scale 3D Gaussian World Models for Causal Future Forecasting**
 
+- **Paper (arXiv):** https://arxiv.org/abs/2612.08790
 - **Project Page (Interactive Visual Comparisons):** https://fateaxs.github.io/PhotoKoopman-ODE/
+- **Code:** https://github.com/FATEAXS/PhotoKoopman-ODE
 
 ## Overview
 
