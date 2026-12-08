@@ -1,10 +1,9 @@
 # PhotoKoopman-ODE
 
-**PhotoKoopman-ODE: Photometric Spectral Koopman and Local ODE for Strict Causal 3D Dynamic Future Prediction**
+**PhotoKoopman-ODE: Photometrically Calibrated Dual-Scale 3D Gaussian World Models for Causal Future Forecasting**
 
 - **Project Page (Interactive Visual Comparisons):** https://fateaxs.github.io/PhotoKoopman-ODE/
-- **Code:** *Coming Soon* — Source code and strict-causal evaluation scripts will be released upon acceptance.
 
 ## Overview
 
-We study strict causal 3D dynamic future prediction ($t < 0.80 \to t \ge 0.80$) with zero future RGB feedback. PhotoKoopman-ODE combines photometrically calibrated, eigenvalue-bounded spectral Koopman extrapolation with a stabilized local neural ODE and past-only causal gating, eliminating real-world rollout collapses while preserving fine articulated motion.
+We study causal 3D dynamic future forecasting ($t < 0.8 \to t \ge 0.8$) strictly from historical video observations. PhotoKoopman-ODE combines a photometrically calibrated, eigenvalue-bounded $2\times 2$ Real-Schur Koopman global branch with a sparse 256-node local neural ODE and a past-only spatial gate, achieving state-of-the-art accuracy across 22 synthetic and real-world scenes with real-time 400+ FPS online inference.
